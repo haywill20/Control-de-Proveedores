@@ -469,6 +469,83 @@ Respuesta de error:
 
 # 10. CONVENCIONES DE GIT Y COMMITS
 
+# Git Workflow
+
+El proyecto utiliza un flujo de trabajo colaborativo basado en ramas para mantener el código organizado, facilitar el desarrollo y garantizar la estabilidad del proyecto.
+
+## 1. Estructura de ramas
+
+| Rama | Descripción |
+|---|---|
+| `main` | Versión estable del proyecto. |
+| `develop` | Rama principal de desarrollo. |
+| `feature/*` | Nuevas funcionalidades. |
+| `fix/*` | Corrección de errores. |
+| `refactor/*` | Mejoras y reorganización del código. |
+
+## 2. Flujo de trabajo
+
+Cada desarrollador debe crear una rama a partir de `develop` para trabajar en cada modificación.
+
+**Actualizar develop:**
+
+    git switch develop
+    git pull origin develop
+
+**Crear una nueva rama:**
+
+    git switch -c feature/nombre-funcionalidad
+
+**Registrar cambios:**
+
+    git add .
+    git commit -m "feat(modulo): descripcion del cambio"
+
+**Subir la rama:**
+
+    git push -u origin feature/nombre-funcionalidad
+
+**Integrar cambios:**
+
+Crear un Pull Request hacia `develop` para revisar e integrar las modificaciones.
+
+Cuando `develop` esté probado y estable, sus cambios se integrarán en `main`.
+
+## 3. Convenciones de commits
+
+Se utiliza el estándar Conventional Commits con descripciones en español.
+
+| Tipo | Uso |
+|---|---|
+| `feat` | Nueva funcionalidad. |
+| `fix` | Corrección de errores. |
+| `docs` | Documentación. |
+| `refactor` | Reestructuración del código. |
+| `test` | Pruebas. |
+| `chore` | Mantenimiento. |
+| `build` | Dependencias y configuración de construcción. |
+| `perf` | Mejoras de rendimiento. |
+
+**Formato:**
+
+    tipo(ambito): descripcion del cambio
+
+**Ejemplos:**
+
+    git commit -m "feat(proveedores): agregar modulo de proveedores"
+    git commit -m "fix(abonos): corregir registro de abonos"
+    git commit -m "docs(readme): actualizar documentacion"
+    git commit -m "refactor(backend): reorganizar controladores"
+
+## 4. Reglas del equipo
+
+- No trabajar directamente sobre `main` ni `develop`.
+- Crear una rama independiente por cada tarea.
+- Todas las ramas de trabajo deben partir de `develop`.
+- Mantener commits claros y descriptivos.
+- Revisar los cambios antes de integrarlos.
+- No subir dependencias, archivos temporales ni información sensible al repositorio.
+
 Se utilizará el estándar Conventional Commits para identificar y clasificar los cambios realizados en el repositorio.
 
 ## Formato oficial

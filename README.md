@@ -146,6 +146,21 @@ backend/
 └── package.json
 ```
 
+El código de la API se encuentra en `backend/`. Sus carpetas organizan cada responsabilidad:
+
+| Carpeta o archivo | Responsabilidad |
+|-----------|---------------------------------------------------------------|
+| `config/` | Configuración de la aplicación y conexión a la base de datos. |
+| `controllers/` | Recibir solicitudes, coordinar su procesamiento y devolver respuestas HTTP. |
+| `middlewares/` | Ejecutar validaciones y lógica común durante el ciclo de una solicitud. |
+| `models/` | Representar los datos y gestionar su acceso mediante la capa de persistencia. |
+| `routes/` | Asociar los endpoints de la API con sus controladores. |
+| `seeds/` | Guardar scripts para cargar datos iniciales o de prueba. |
+| `services/` | Implementar y centralizar reglas de negocio. |
+| `utils/` | Reunir funciones auxiliares reutilizables. |
+| `app.js` | Configurar la aplicación Express y conectar sus componentes. |
+| `package.json` | Declarar dependencias y comandos del backend. |
+
 ## Frontend
 
 ```text

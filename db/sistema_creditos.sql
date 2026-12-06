@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `sistema_creditos`
 --
+CREATE DATABASE IF NOT EXISTS `sistema_creditos` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `sistema_creditos`;
 
 -- --------------------------------------------------------
 
@@ -54,6 +56,23 @@ INSERT INTO `proveedores` (`id`, `codigo`, `nombres`, `apellidos`, `cedula`, `te
 (4, 'PROV-004', 'Ana', 'López Mendoza', '001-040495-0004D', '88884444', NULL, 'Barrio Sutiaba', 'León', 'Buen historial de pagos', 'activo', '2026-12-02 02:42:51', '2026-12-02 02:42:51'),
 (5, 'PROV-005', 'José', 'Hernández Díaz', '001-050500-0005E', '88885555', '77775555', 'Barrio San Felipe', 'León', 'Proveedor nuevo', 'activo', '2026-12-02 02:42:51', '2026-12-02 02:42:51');
 
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `usuarios`
+--
+
+CREATE TABLE `usuarios` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `usuario` varchar(50) NOT NULL,
+  `password_hash` varchar(100) NOT NULL,
+  `rol` enum('admin','operador') NOT NULL DEFAULT 'operador',
+  `estado` enum('activo','inactivo') NOT NULL DEFAULT 'activo',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 --
 -- Índices para tablas volcadas
 --
@@ -67,6 +86,13 @@ ALTER TABLE `proveedores`
   ADD UNIQUE KEY `cedula` (`cedula`);
 
 --
+-- Indices de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `usuario` (`usuario`);
+
+--
 -- AUTO_INCREMENT de las tablas volcadas
 --
 
@@ -75,6 +101,12 @@ ALTER TABLE `proveedores`
 --
 ALTER TABLE `proveedores`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

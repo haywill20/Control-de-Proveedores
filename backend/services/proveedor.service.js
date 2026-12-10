@@ -65,3 +65,60 @@ export async function listarProveedores({ estado, buscar, pagina, limite }) {
         paginacion: { pagina, limite, total: count, totalPaginas: Math.ceil(count / limite) },
     };
 }
+
+const CAMPOS_EDITABLES = ['nombres', 'apellidos', 'cedula', 'telefono', 'telefonoSecundario',
+    'direccion', 'comunidad', 'observaciones'];
+
+async function buscarProveedorOFallar(id, options = {}) {
+    const proveedor = await Proveedor.findByPk(id, options);
+
+    if (!proveedor) throw new AppError(404, 'Proveedor no encontrado');
+
+    return proveedor;
+}
+
+/**
+ * Obtiene un proveedor por su id.
+ *
+ * @param {string} id - Id del proveedor.
+ * @returns {Promise<Object>} Proveedor encontrado.
+ */
+export function obtenerProveedor(id) {
+    return buscarProveedorOFallar(id);
+}
+
+/**
+ * Reemplaza los datos editables de un proveedor. Los campos omitidos quedan vacíos.
+ * El código y el estado no se modifican aquí.
+ *
+ * @param {string} id - Id del proveedor.
+ * @param {Object} datos - Datos ya validados.
+ * @returns {Promise<Object>} Proveedor actualizado.
+ */
+export async function actualizarProveedor(id, datos) {
+    const proveedor = await buscarProveedorOFallar(id);
+    const valores = Object.fromEntries(CAMPOS_EDITABLES.map((campo) => [campo, datos[campo] ?? null]));
+
+    try {
+        return await proveedor.update(valores);
+    } catch (error) {
+        if (error instanceof UniqueConstraintError) {
+            throw new AppError(409, 'Ya existe un proveedor con esa cédula');
+        }
+
+        throw error;
+    }
+}
+
+/**
+ * Cambia el estado de un proveedor (activo o inactivo).
+ *
+ * @param {string} id - Id del proveedor.
+ * @param {string} estado - Nuevo estado.
+ * @returns {Promise<Object>} Proveedor actualizado.
+ */
+export async function cambiarEstadoProveedor(id, estado) {
+    const proveedor = await buscarProveedorOFallar(id);
+
+    return proveedor.update({ estado });
+}

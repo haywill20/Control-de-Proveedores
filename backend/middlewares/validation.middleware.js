@@ -65,6 +65,26 @@ export function validarProveedor(req, res, next) {
     next();
 }
 
+export function validarIdProveedor(req, res, next) {
+    // Debe ser un entero positivo que quepa en el BIGINT de la base.
+    if (!/^[1-9]\d{0,17}$/.test(req.params.id)) {
+        throw new AppError(422, 'Datos no válidos', [{ campo: 'id', mensaje: 'Debe ser un número entero positivo' }]);
+    }
+
+    next();
+}
+
+export function validarEstadoProveedor(req, res, next) {
+    const estado = esObjeto(req.body) ? req.body.estado : undefined;
+
+    if (!['activo', 'inactivo'].includes(estado)) {
+        throw new AppError(422, 'Datos no válidos', [{ campo: 'estado', mensaje: 'Use activo o inactivo' }]);
+    }
+
+    req.body = { estado };
+    next();
+}
+
 const LIMITE_POR_DEFECTO = 20;
 const LIMITE_MAXIMO = 100;
 

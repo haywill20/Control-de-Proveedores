@@ -65,6 +65,43 @@ export function validarProveedor(req, res, next) {
     next();
 }
 
+const LIMITE_POR_DEFECTO = 20;
+const LIMITE_MAXIMO = 100;
+
+export function validarConsultaProveedores(req, res, next) {
+    const { estado, buscar, pagina = '1', limite = String(LIMITE_POR_DEFECTO) } = req.query;
+    const errors = [];
+
+    if (estado !== undefined && !['activo', 'inactivo'].includes(estado)) {
+        errors.push({ campo: 'estado', mensaje: 'Use activo o inactivo' });
+    }
+
+    if (buscar !== undefined && (typeof buscar !== 'string' || buscar.length > 100)) {
+        errors.push({ campo: 'buscar', mensaje: 'Máximo 100 caracteres' });
+    }
+
+    if (!/^\d+$/.test(pagina) || Number(pagina) < 1 || Number(pagina) > 1e6) {
+        errors.push({ campo: 'pagina', mensaje: 'Debe ser un entero mayor a 0' });
+    }
+
+    if (!/^\d+$/.test(limite) || Number(limite) < 1 || Number(limite) > LIMITE_MAXIMO) {
+        errors.push({ campo: 'limite', mensaje: `Debe estar entre 1 y ${LIMITE_MAXIMO}` });
+    }
+
+    if (errors.length > 0) {
+        throw new AppError(422, 'Datos no válidos', errors);
+    }
+
+    // req.query es de solo lectura en Express 5, por eso se usa otra propiedad.
+    req.consulta = {
+        estado,
+        buscar: buscar?.trim() || undefined,
+        pagina: Number(pagina),
+        limite: Number(limite),
+    };
+    next();
+}
+
 export function validarLogin(req, res, next) {
     const { usuario, password } = esObjeto(req.body) ? req.body : {};
 

@@ -1,0 +1,11 @@
+/* La plantilla trae contenido de ejemplo fijo en el pie y en el menú de usuario; aquí se oculta. */
+.app-footer,
+.user-menu .user-body,
+.user-menu .user-footer a.btn-outline-secondary {
+  display: none;
+}
+
+.user-menu .user-footer {
+  display: flex;
+  justify-content: flex-end;
+}
